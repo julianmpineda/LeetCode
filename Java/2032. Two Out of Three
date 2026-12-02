@@ -1,0 +1,32 @@
+class Solution {
+    public List<Integer> twoOutOfThree(int[] nums1, int[] nums2, int[] nums3) {
+        int[] one = new int[101];
+
+        for (int n : nums1) {
+            one[n]++;
+        }
+
+        int[] two = new int[101];
+
+        for (int n : nums2) {
+            two[n]++;
+        }
+
+        int[] three = new int[101];
+
+        for (int n : nums3) {
+            three[n]++;
+        }
+
+        List<Integer> result = new ArrayList<>();
+    
+        for (int i = 1; i < 101; i++) {
+            if ((one[i] > 0 && two[i] > 0) || (one[i] > 0 && three[i] > 0) || 
+                (two[i] > 0 && three[i] > 0)) {
+                result.add(i);
+            }
+        }
+
+        return result;
+    }
+}
