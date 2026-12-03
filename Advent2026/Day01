@@ -1,0 +1,49 @@
+import java.io.*;
+import java.util.*;
+
+public class day01 {
+     public static void main(String[] args) {
+
+         Map<Integer, Integer> idList = new HashMap<>();
+
+         try {
+             File myObj = new File("src/data/data01.txt");
+             Scanner myReader = new Scanner(myObj);
+
+             while (myReader.hasNextLine()) {
+                 int id = Integer.parseInt(myReader.nextLine());
+                 idList.put(id, idList.getOrDefault(id, 0) + 1);
+             }
+         } catch (FileNotFoundException e) {
+             e.printStackTrace();
+         }
+
+         final long startTime = System.currentTimeMillis();
+
+         /*
+           This line is cheating, I know that there is no 0 in the dataset from
+           looking at it. This allows me to skip manually checking if the elements
+           in max are empty/unset. Otherwise, it throws NullPointerException from idList.get(0)
+           returning null.
+         */
+         idList.put(0, -1);
+
+         int[] max = new int[3];
+
+         for (int id : idList.keySet()) {
+             if (idList.get(id) > idList.get(max[0])) {
+                 max[2] = max[1];
+                 max[1] = max[0];
+                 max[0] = id;
+             } else if (idList.get(id) > idList.get(max[1])) {
+                 max[2] = max[1];
+                 max[1] = id;
+             } else if (idList.get(id) > idList.get(max[2])) {
+                 max[2] = id;
+             }
+         }
+
+         System.out.print("Part 1: " + (max[0] * max[1] * max[2]));
+         System.out.println(", " + (System.currentTimeMillis() - startTime) + "ms");
+     }
+}
