@@ -1,0 +1,27 @@
+class Solution {
+    public int minimumPushes(String word) {
+        
+        int w = word.length(), cost = 1, count = 0;
+
+        while (w > 0) {
+            int letters = Math.min(w, 8);
+            count += letters * cost;
+            w -= 8;
+            cost++;
+        }
+
+    return count;
+    
+  /*
+        if (w <= 8) {
+            return w;
+        } else if (w <= 16) {
+            return 8 + (w - 8) * 2;
+        } else if (w <= 24) {
+            return 24 + (w - 16) * 3;
+        } else {
+            return 48 + (w - 24) * 4;
+        }
+  */
+    }
+}
