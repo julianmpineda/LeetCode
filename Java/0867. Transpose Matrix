@@ -1,0 +1,16 @@
+class Solution {
+    public int[][] transpose(int[][] matrix) {
+        int mY = matrix.length;
+        int mX = matrix[0].length;
+
+        int[][] result = new int[mX][mY];
+
+        for (int i = 0; i < mY; i++) {
+            for (int j = 0; j < mX; j++) {
+                result[j][i] = matrix[i][j];
+            }
+        }
+
+        return result;
+    }
+}
